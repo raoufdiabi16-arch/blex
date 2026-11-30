@@ -3046,7 +3046,87 @@ html[data-hc="1"]{--ink2:var(--ink);--line:color-mix(in srgb,var(--ink) 26%,tran
 #app img{-webkit-user-drag:none;user-drag:none}
 /* swipe on the glass strip: we handle the finger ourselves there */
 .fw .niche{touch-action:pan-y}
+#feed .rv-side{touch-action:none}
 .fw .niche .cap{touch-action:none;-webkit-user-select:none;user-select:none}
+
+/* ===== Follow buttons: soft crimson #B83D68 / white text; once following: transparent with rose text ===== */
+html .nc-fol:not(.on),html[data-theme=dark] .nc-fol:not(.on),html .nv-fol:not(.on),html[data-theme=dark] .nv-fol:not(.on){color:#fff;background:#B83D68;box-shadow:none}
+html .nc-fol.on,html[data-theme=dark] .nc-fol.on,html .nv-fol.on,html[data-theme=dark] .nv-fol.on{color:#B83D68;background:transparent;box-shadow:inset 0 0 0 1px rgba(184,61,104,.42)}
+html .nc-fol:not(.on):active,html .nv-fol:not(.on):active{filter:brightness(.94)}
+html .rv-plus{background:#B83D68}
+
+/* ===== owner line, Following ⌄ + Contact, notification sheet, seller page ===== */
+.nv-own{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:0;height:auto;min-width:0;padding:3px 0;margin:0;background:none;box-shadow:none;font-size:14px;font-weight:600;color:var(--ink2);text-align:start;transition:opacity .2s}
+.nv-own svg{width:16px;height:16px;flex:none;opacity:.85}
+.nv-own span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nv-own:active{opacity:.55}
+.nv-act .nv-fol{display:flex;align-items:center;justify-content:center;gap:6px}
+.nv-act .nv-cv{width:18px;height:18px;flex:none}
+.nv-act.on .nv-fol,.nv-act.on .nv-ib{flex:1 1 0;min-width:0;width:auto}
+.nv-act.on .nv-fol,.nv-act.on .nv-ib{box-sizing:border-box;padding:0 12px}
+.nv-act.on .nv-ib{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700}
+.nv-act.on .nv-ib svg{width:20px;height:20px}
+.nv-act.swap>*{animation:nvSwap .34s var(--ease,ease) both}
+@keyframes nvSwap{from{opacity:.4;transform:scale(.94)}to{opacity:1;transform:none}}
+.nfs-h{display:flex;align-items:center;gap:12px;padding:2px 4px 12px}
+.nfs-h .cav{width:44px;height:44px;border-radius:14px;overflow:hidden;flex:none;display:grid;place-items:center}
+.nfs-h b{display:block;font-size:17px;font-weight:750}.nfs-h span:not(.cav){font-size:13px;color:var(--ink2)}
+.nfs-r{display:flex;align-items:center;gap:12px;padding:13px 4px;border-top:1px solid var(--line)}
+.nfs-r>div{flex:1;min-width:0}.nfs-r b{display:block;font-size:15.5px;font-weight:650}.nfs-r small{display:block;margin-top:2px;font-size:12.5px;color:var(--ink2)}
+.nfs .sw{min-height:0;min-width:0;padding:0;border:0;flex:none}
+.nfs-un{display:flex;align-items:center;justify-content:center;width:100%;min-height:0;height:50px;margin-top:8px;border-radius:25px;font-size:16px;font-weight:700;color:#E5334F;background:rgba(229,51,79,.1)}
+.nfs-un:active{filter:brightness(.94)}
+.sl{background:var(--bg)}
+.sl-top{padding:calc(var(--top) + 10px) 16px 0}
+.sl-main{display:flex;flex-direction:column;gap:12px;padding:14px 20px calc(var(--bot) + 40px)}
+.sl-hero{display:flex;align-items:center;gap:16px;padding:18px;border-radius:26px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.sl-av{flex:none;width:88px;height:88px;border-radius:50%;overflow:hidden;background:var(--bg);display:grid;place-items:center;font-size:34px;font-weight:800;box-shadow:0 8px 22px -10px var(--shade),inset 0 0 0 1px var(--line)}
+.sl-av svg:not(.ic){width:100%;height:100%}
+.sl-nm{min-width:0;flex:1}
+.sl-nm h1{margin:0;font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-nm p{margin:2px 0 10px;font-size:14px;font-weight:600;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-lv{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:14px;font-size:12.5px;font-weight:700;color:var(--ok,#1FA971);background:color-mix(in srgb,var(--ok,#1FA971) 13%,transparent)}
+.sl-lv svg{width:15px;height:15px}
+.sl-tr{padding:16px 18px 18px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.sl-trh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sl-trh span{font-size:14px;font-weight:700;color:var(--ink2)}.sl-trh b{font-size:30px;font-weight:800;letter-spacing:-1px}
+.sl-bar{display:block;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.sl-bar.big{height:9px;border-radius:5px}
+.sl-bar u{display:block;height:100%;border-radius:inherit;background:var(--ok,#1FA971);text-decoration:none}
+.sl-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sl-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.sl-ti{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;margin-bottom:10px;color:var(--ink2);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.sl-ti svg{width:19px;height:19px}
+.sl-t b{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.8px}
+.sl-tl{margin-top:4px;font-size:14px;font-weight:700}
+.sl-t small{font-size:12.5px;color:var(--ink2);line-height:1.35}
+.sl-t .sl-bar{width:100%;margin-top:12px}
+.sl-t.good .sl-ti{color:var(--ok,#1FA971);background:color-mix(in srgb,var(--ok,#1FA971) 14%,transparent)}
+.sl-t.mid .sl-ti{color:#C77A0A;background:rgba(199,122,10,.14)}.sl-t.mid .sl-bar u{background:#E0951B}
+.sl-t.warn .sl-ti{color:#E5334F;background:rgba(229,51,79,.12)}
+
+/* ===== product page: seller + niche block ===== */
+.sc.sc2{flex-direction:column;align-items:stretch;gap:12px}
+.sc2-r{display:flex;align-items:center;gap:10px}
+.sc2 .sc-b{padding:0 11px;gap:5px;font-size:13.5px}
+.sc-t{display:flex;flex-direction:column;gap:3px}
+.sc-t .sc-nm{display:block;max-width:100%;min-height:0;min-width:0;padding:0;margin:0;background:none;box-shadow:none;text-align:start;font-size:15.5px;font-weight:750;letter-spacing:-.2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-ni{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:0;min-width:0;padding:0;background:none;box-shadow:none;text-align:start;font-size:13px;font-weight:650;color:var(--blue-text)}
+.sc-ni svg{width:14px;height:14px;flex:none}.sc-ni span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc2-vn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:0;height:46px;padding:0 14px;border-radius:14px;font-size:15px;font-weight:700;color:var(--blue-text);background:color-mix(in srgb,var(--acc) 10%,transparent);transition:transform .25s var(--spring)}
+.sc2-vn span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--acc)}
+.sc2-vn svg{width:18px;height:18px}.sc2-vn:active,.sc-ni:active{transform:scale(.98)}
+
+/* ---- product page: full-width pay button + payment summary ---- */
+.abar .pay-fee-full{flex:1;width:100%}
+.ps{margin-top:12px;padding:14px 16px 6px;border-radius:var(--r-md);background:var(--card,#fff);box-shadow:inset 0 0 0 1px var(--line)}
+.ps h3{margin:0 0 6px;font-size:15px;font-weight:700;letter-spacing:-.1px}
+.ps-r{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;font-size:14.5px;color:var(--ink2,var(--ink))}
+.ps-r b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ps-r i{font-style:normal;opacity:.6;font-size:13px}
+.ps-now{margin-top:4px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.ps-now span{font-weight:700}.ps-now b{font-size:17px;font-weight:800;color:#0071E3}
+.ps-del{padding-top:2px;padding-bottom:12px}
 </style>
 </head>
 <body>
@@ -3712,7 +3792,7 @@ function push(type,id,src){
   const z=zoomState(src);                       /* measure BEFORE inserting, so the first computed style is the zoom start */
   const el=document.createElement('section'); el.className='screen detail '+(z?'zm':'zf'); el.dataset.type=type;el.dataset.id=id||'';
   if(type==='product')trk(id,'v');if(type==='niche')trk('n:'+id,'v');
-  el.innerHTML=type==='profile'?profileView():type==='mylist'?mylistView(id):type==='create'?activityView():type==='prime'?primeView():type==='landing'?landingView(id):type==='notifs'?notifsView():type==='cart'?cartView():type==='manage'?manageView(id):type==='chat'?chatView(id):type==='chats'?chatsView():type==='buys'?buysView():type==='newniche'?newNicheView():type==='orders'?ordersView(id):type==='newproduct'?newProdView():type==='product'?productView(id):type==='saved'?savedView():type==='reels'?reelsView(id):nicheView(id);
+  el.innerHTML=type==='profile'?profileView():type==='mylist'?mylistView(id):type==='create'?activityView():type==='prime'?primeView():type==='landing'?landingView(id):type==='notifs'?notifsView():type==='cart'?cartView():type==='manage'?manageView(id):type==='chat'?chatView(id):type==='chats'?chatsView():type==='buys'?buysView():type==='newniche'?newNicheView():type==='orders'?ordersView(id):type==='newproduct'?newProdView():type==='product'?productView(id):type==='seller'?sellerView(id):type==='saved'?savedView():type==='reels'?reelsView(id):nicheView(id);
   $('#app').appendChild(el); S.stack.push(el); el._src=src; if(type==='newproduct')npInit(el);if(type==='newniche')nnInit(el);if(type==='chat')chatInit(el,id);if(type==='manage')mgInit(el);if(type==='prime')primeInit(el);if(type==='landing')landingInit(el,id);pcPageInit(el,type,id);if(type==='cart')cartInit(el);if(type==='reels')rlInit(el,id);if(type==='buys')buysInit(el);
   void el.offsetWidth; el.classList.add('in');
   if(z)zmRun(el,z,1);
@@ -3808,9 +3888,9 @@ function nicheBody(n,ps,on){
   const vth=v=>{const o=v.ref[0]==='niche'?n:DB.products.find(p=>p.id===v.ref[1]),pr=v.ref[0]==='niche'?(ps[0]||o):o;return v.media?`${v.cover?`<img src="${v.cover}" alt="">`:`<video src="${v.media.url}" muted playsinline preload="metadata"></video>`}`:scene(pr.art,pr.h,1)};
   const byl=anon?'Anonymous niche':'by '+esc(sellerName(sl));
   return `<div class="nv-cover"${mine?pcSeasonAttr():''}>${cover}<div class="nv-fade"></div></div>
-    <div class="nv-main" data-t="products"><div class="nv-hd"><div class="nv-av">${av}</div><div class="nv-id"><h1>${esc(n.name)}${n.verified?shield:''}</h1><p class="nv-by">${byl}</p></div></div>
+    <div class="nv-main" data-t="products"><div class="nv-hd"><div class="nv-av">${av}</div><div class="nv-id"><h1>${esc(n.name)}${n.verified?shield:''}</h1>${nvOwner(n,sl,anon)}</div></div>
       <div class="nv-bio">${mine&&PC.nst.stats===false?'':`<div class="nv-st">${st(ps.length,'Products')}${st(n.followers,'Followers')}${st('<img class="nv-coin" src="'+COIN+'" alt="">'+kfmt(n.coins||0),'Coins')}</div>`}<p class="nv-d">${esc(n.desc)}</p></div>
-      <div class="nv-act"><button class="nv-fol ${on?'on':''}" data-follow="${n.id}">${on?'Following':'+ Follow Niche'}</button>${mine||n._draft?'':`<button class="nv-ib" data-nvmsg="${n.seller}" aria-label="Message the seller">${ic('chat')}</button>`}</div>
+      ${nvAct(n,on,mine)}
       <div class="nv-tabs" role="tablist"><button role="tab" data-nvtab="products" aria-selected="true">${ic('grid')}Products<em>${ps.length}</em></button><button role="tab" data-nvtab="videos" aria-selected="false">${ic('play')}Videos<em>${vids.length}</em></button></div>
       <div class="nv-pp">${mine&&n.id.charAt(0)!=='~'&&!n._draft?`<div class="nv-sec"><button data-addniche="${n.id}">+ Add to Niche</button></div>`:''}
       <div class="grid${mine?' nv-l-'+PC.nst.lay:''}">${ps.map(prodCard).join('')}</div></div>
@@ -7954,16 +8034,21 @@ function pcAB(p){
 let pcSv;function pcSaveSoon(){clearTimeout(pcSv);pcSv=setTimeout(pcSave,1200)}
 function pcBuy(p,own,ab){
   const lab=(ab&&ab.cta)||(own&&PC.buy.label)||'Pay delivery fee',fee=pcFee(p),showFee=!(own&&PC.buy.fee===false),pos=own?PC.buy.pos:'fixed';
-  const btns=`<button class="cart-b" data-cart="${p.id}" aria-pressed="${S.cart.includes(p.id)}" aria-label="Add to cart">${ic('cart')}</button><button class="pay-fee" data-payfee="${p.id}"><span>${esc(lab)}</span>${showFee?`<em>${fee?money(fee):'Free'}</em>`:''}</button>`;
+  const btns=own?`<button class="cart-b" data-cart="${p.id}" aria-pressed="${S.cart.includes(p.id)}" aria-label="Add to cart">${ic('cart')}</button><button class="pay-fee" data-payfee="${p.id}"><span>${esc(lab)}</span>${showFee?`<em>${fee?money(fee):'Free'}</em>`:''}</button>`
+    :`<button class="pay-fee pay-fee-full" data-payfee="${p.id}"><span>${fee?`Pay ${money(fee)} delivery fee`:'Order with free delivery'}</span></button>`;
   return{pos,inline:`<div class="abar-in">${btns}</div>`,bar:pos==='afterimg'||pos==='each'?'':`<div class="abar glass ${pos==='float'?'float':''} ${pos==='scroll'?'late':''}">${btns}</div>`}}
 
 /* ---- message the seller (stored on this device until accounts go live) ---- */
 DB.dm=(()=>{try{return JSON.parse(localStorage.getItem('blex_dm')||'{}')}catch(e){return{}}})();
 const dmKey=p=>p.seller,dmSave=()=>{try{localStorage.setItem('blex_dm',JSON.stringify(DB.dm))}catch(e){}};
 const dmName=p=>{const s=seller(p.seller)||{name:'Seller'};return s.anon?'Anonymous seller':s.name};
+function paySummary(p){
+  const fee=pcFee(p),f=fee?money(fee):'Free';
+  return `<div class="ps" role="group" aria-label="Payment summary"><h3>Payment summary</h3><div class="ps-r"><span>Product price</span><b>${money(p.price)}</b></div><div class="ps-r"><span>Delivery fee <i>(paid now)</i></span><b>${f}</b></div><div class="ps-r ps-now"><span>Pay now</span><b>${fee?money(fee):money(0)}</b></div><div class="ps-r ps-del"><span>Pay on delivery</span><b>${money(p.price)}</b></div></div>`}
 function sellerCard(p){
-  if(isOwnP(p))return '';const nm=dmName(p),n=(DB.dm[dmKey(p)]||[]).length;
-  return `<div class="sc"><span class="sc-av">${esc(nm.charAt(0).toUpperCase())}</span><div class="sc-t"><b>${esc(nm)}</b><span>${n?n+' message'+(n===1?'':'s')+' sent':'Ask about stock, sizes or delivery'}</span></div><button type="button" class="sc-b" data-dm="${p.id}">${ic('chat','sm')}Message seller</button></div>`}
+  if(isOwnP(p))return '';const nm=dmName(p),sl=seller(p.seller)||{},n=DB.niches.find(x=>x.id===p.niche);
+  const nmEl=sl.anon?`<b class="sc-nm">${esc(nm)}</b>`:`<button type="button" class="sc-nm" data-seller="${p.seller}" aria-label="Seller ${esc(nm)}. Open profile">${esc(nm)}</button>`;
+  return `<div class="sc sc2"><div class="sc2-r"><span class="sc-av">${esc(nm.charAt(0).toUpperCase())}</span><div class="sc-t">${nmEl}${n?`<button type="button" class="sc-ni" data-open="niche:${n.id}" aria-label="Open the niche ${esc(n.name)}">${ic('grid','sm')}<span>${esc(n.name)}</span></button>`:''}</div><button type="button" class="sc-b" data-dm="${p.id}">${ic('chat','sm')}Message seller</button></div>${n?`<button type="button" class="sc2-vn" data-open="niche:${n.id}"><span>View niche</span>${ic('chevr','sm')}</button>`:''}</div>`}
 function dmLog(p){
   const L=DB.dm[dmKey(p)]||[],t=ts=>new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
   return L.length?L.map(m=>`<div class="dm-b"><span>${esc(m.text)}</span><small>${t(m.ts)} · Sent</small></div>`).join(''):`<div class="dm-e">${ic('chat')}<b>Start the conversation</b><span>Ask ${esc(dmName(p))} about this product.</span></div>`}
@@ -7993,17 +8078,17 @@ function productView(id){
   const parts={
     desc:`<p style="margin-top:14px;line-height:1.5">${desc}</p>`,
     niche:n?`<button type="button" class="nlk" data-open="niche:${n.id}" aria-label="Open the niche ${esc(n.name)}"><span class="ni">${ic('grid')}</span><span class="nt">Part of the niche<b>${esc(n.name)}</b></span><span class="go">View niche${ic('chevr','sm')}</span></button>`:'',
-    cod:`<div class="pv-safe"><div class="row">${ic('truck')}<span><b>Pay the product on delivery.</b> ${pcFee(p)?`Only the ${money(pcFee(p))} delivery fee is paid in the app at checkout.`:'Delivery is free for this product.'}</span></div><div class="row">${ic('shield')}<span><b>Delivery fee protection.</b> If it arrives late, you can claim the fee back.</span></div></div>`,
+    cod:`<div class="pv-safe"><div class="row">${ic('truck')}<span><b>Pay the product on delivery.</b> ${pcFee(p)?'Only the delivery fee is paid in the app at checkout.':'Delivery is free for this product.'}</span></div><div class="row">${ic('shield')}<span><b>Delivery fee protection.</b> If it arrives late, you can claim the fee back.</span></div></div>`,
     protect:'',
     proof:own?pcProofHTML(p):'',bundle:own?pcBundleHTML(p):''};
-  let order=['desc','niche','cod','protect'],hide={};
+  let order=['desc','cod'],hide={};
   if(own){order=pcPvOrder();hide=PC.pv.hide||{};PC.pv.blocks.forEach(b=>{parts['c:'+b.id]=`<div class="note pc-cb">${ic('grid')}<span><b>${esc(b.title)}</b> ${esc(b.text)}</span></div>`})}
   else{parts.proof='';parts.bundle=''}
   const inl=bb.pos==='each',html=order.filter(k=>!hide[k]&&parts[k]).map(k=>parts[k]+(inl?bb.inline:'')).join('');
   const pg=pgData(p);
   return `<div class="scroll${pg?' pg':''}"${pg?pgSty(pg):''}>${pg?pgBrand(pg)+pgGalStart(p,pg):''}<div class="galw"><div class="gal" id="gal">${(p.photos||[0,1,2]).map((v,i)=>`<div class="slide">${prodImg(p,i)?`<img src="${prodImg(p,i)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:scene(p.art,p.h,i)}</div>`).join('')}</div>${stkPhoto(p)}<div class="dots">${(p.photos||[0,1,2]).map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>${pg?pgGalEnd(p,pg):''}
-  <div class="body">${stkSlot(p,'under')}${bb.pos==='afterimg'?bb.inline:''}<div class="ptr"><h1 style="font-size:28px;letter-spacing:-.6px">${title}</h1><b class="pp">${money(p.price)}</b></div>${pg?pgInfo(p,pg):''}<div style="margin:6px 0 0">${own?sellerLabel(p.seller):''}</div>${stkSlot(p,'price')}${adCard(p,n)}${sellerCard(p)}${own?`<div class="pcb-row">${pcBadgesFor(p,'page').map(b=>`<span class="pcb ${b.sh==='ribbon'?'rib':b.sh==='tag'?'tg':''}" style="--bc:${pcBc(b.c)}">${esc(b.t)}</span>`).join('')}</div>`:''}
-  ${html}${bb.pos==='each'&&!html?bb.inline:''}${stkSlot(p,'bottom')}${relBlock(p)}</div></div>
+  <div class="body">${stkSlot(p,'under')}${bb.pos==='afterimg'?bb.inline:''}<div class="ptr"><h1 style="font-size:28px;letter-spacing:-.6px">${title}</h1><b class="pp">${money(p.price)}</b></div>${pg?pgInfo(p,pg):''}<div style="margin:6px 0 0">${own?sellerLabel(p.seller):''}</div>${stkSlot(p,'price')}${own?adCard(p,n):''}${own?`<div class="pcb-row">${pcBadgesFor(p,'page').map(b=>`<span class="pcb ${b.sh==='ribbon'?'rib':b.sh==='tag'?'tg':''}" style="--bc:${pcBc(b.c)}">${esc(b.t)}</span>`).join('')}</div>`:''}
+  ${html}${bb.pos==='each'&&!html?bb.inline:''}${own?'':paySummary(p)+sellerCard(p)+adCard(p,n)}${stkSlot(p,'bottom')}${relBlock(p)}</div></div>
   ${topBtns(p.id)}
   ${bb.bar}`}
 
@@ -9507,6 +9592,83 @@ $('#market').innerHTML=skeleton();                     // loading state
 refreshFeed(true); $('#ai').innerHTML=aiView(); renderSide();renderStories();applyLoc(true);
 setTimeout(()=>renderMarket('All',''),700);
 
+
+/* ============ OWNER LINE · SELLER PAGE · FOLLOW SHEET ============ */
+const NV_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h16"/></svg>';
+const NV_CHEV='<svg class="nv-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+let NF={};try{NF=JSON.parse(localStorage.getItem('blex.nf'))||{}}catch(e){NF={}}
+const nfSave=()=>{try{localStorage.setItem('blex.nf',JSON.stringify(NF))}catch(e){}};
+const nfGet=id=>Object.assign({p:false,a:false,f:false},NF[id]||{});
+const sellerHandle=(sid)=>'@'+String(sid===DB.me.id?(DB.me.name||'You'):sellerName(seller(sid)||{name:'Seller'})).replace(/\s+/g,'');
+
+/* line under the niche name: ↪ @Owner  (opens the owner's page) */
+function nvOwner(n,sl,anon){
+  if(anon)return `<p class="nv-by">Anonymous niche</p>`;
+  return `<button type="button" class="nv-own" data-seller="${n.seller}" aria-label="Owner of this niche, ${esc(sellerName(sl))}. Open profile">${NV_ARROW}<span>${esc(sellerHandle(n.seller))}</span></button>`}
+
+/* Follow / Contact row. Following: both buttons take half the row; Following opens the notification sheet. */
+function nvAct(n,on,mine){
+  const canMsg=!(mine||n._draft);
+  if(mine)return `<div class="nv-act"><button class="nv-fol ${on?'on':''}" data-follow="${n.id}">${on?'Following':'+ Follow Niche'}</button></div>`;
+  if(on&&canMsg)return `<div class="nv-act on" data-nid="${n.id}"><button class="nv-fol on" data-nvfm="${n.id}" aria-haspopup="dialog" aria-label="Following. Notification settings">Following${NV_CHEV}</button><button class="nv-ib" data-nvmsg="${n.seller}" aria-label="Contact the seller">${ic('chat')}<span>Contact</span></button></div>`;
+  return `<div class="nv-act" data-nid="${n.id}"><button class="nv-fol ${on?'on':''}" data-follow="${n.id}">${on?'Following':'+ Follow Niche'}</button>${canMsg?`<button class="nv-ib" data-nvmsg="${n.seller}" aria-label="Message the seller">${ic('chat')}</button>`:''}</div>`}
+function nvRefreshAct(id){const n=DB.niches.find(x=>x.id===id);if(!n)return;const on=S.followed.has(id);
+  document.querySelectorAll('.nv-act[data-nid="'+id+'"]').forEach(el=>{const t=document.createElement('div');t.innerHTML=nvAct(n,on,false);const nw=t.firstElementChild;nw.classList.add('swap');el.replaceWith(nw)});
+  document.querySelectorAll('.nc-fol[data-follow="'+id+'"]').forEach(x=>{x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.textContent=on?'Following':'Follow'});
+  if(S.fmode==='fol'){try{refreshFeed()}catch(e){}}}
+
+/* notification sheet */
+function nvSheet(id){const n=DB.niches.find(x=>x.id===id);if(!n)return;const f=nfGet(id);
+  const row=(k,t,d)=>`<div class="nfs-r"><div><b>${t}</b><small>${d}</small></div><button type="button" class="sw${f[k]?' on':''}" role="switch" aria-checked="${f[k]}" aria-label="${t}" data-nfk="${k}"></button></div>`;
+  openSheet(`<div class="nfs" data-nid="${id}" role="dialog" aria-label="Notifications for ${esc(n.name)}"><div class="nfs-h">${nAv(n)}<div><b>${esc(n.name)}</b><span>You follow this niche</span></div></div>
+    ${row('p','New products','Notify me for every new product')}${row('a','Everything','Notify me about all activity')}${row('f','New videos','Notify me for every new video in Feed')}
+    <button type="button" class="nfs-un" data-nvunf="${id}">Unfollow</button></div>`)}
+function nfSync(sh){const id=sh.dataset.nid,f=nfGet(id);sh.querySelectorAll('[data-nfk]').forEach(b=>{b.classList.toggle('on',!!f[b.dataset.nfk]);b.setAttribute('aria-checked',!!f[b.dataset.nfk])})}
+
+/* ---- seller page: one organised profile card, no lists ---- */
+function sellerStats(sid){const sl=seller(sid)||{},h=vxHue(sid),mine=sid===DB.me.id;
+  const comp=sl.complaints!=null?sl.complaints:(mine?0:h%5);
+  const sales=sl.sales!=null?sl.sales:(mine?0:60+(h*11)%1900);
+  const ret=sl.returns!=null?sl.returns:(mine||!sales?null:2+h%6);
+  const ok=sl.success!=null?sl.success:(mine||!sales?null:Math.max(80,97-(h%6)-comp));
+  const trust=sl.trust!=null?sl.trust:(mine||ok==null?100:Math.max(72,Math.min(99,Math.round(ok-ret*.6-comp*1.2+2))));
+  return{trust,comp,sales,ret,ok}}
+function sellerView(sid){
+  const sl=seller(sid)||{name:'Seller',anon:false},st=sellerStats(sid),mine=sid===DB.me.id,name=mine?(DB.me.name||'You'):sellerName(sl);
+  const av=sl.av?scene(sl.av.art,sl.av.h,2):esc((name||'?')[0]);
+  const lvl=st.sales===0?'New seller':st.trust>=95?'Highly trusted':st.trust>=85?'Trusted':'Fair';
+  const pct=v=>v==null?'—':v+'%',num=v=>Number(v).toLocaleString('en-US');
+  const I=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const ICO={sales:I('<path d="M5 8h14l1 12H4z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),ok:I('<circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/>'),flag:I('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'),ret:I('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>')};
+  const tile=(k,ic,val,lab,sub,bar,tone)=>`<div class="sl-t ${tone||''}" data-k="${k}"><span class="sl-ti">${ic}</span><b>${val}</b><span class="sl-tl">${lab}</span><small>${sub}</small>${bar!=null?`<i class="sl-bar"><u style="width:${bar}%"></u></i>`:''}</div>`;
+  return `<div class="scroll sl"><div class="sl-top"><button class="gbtn glass" data-act="back" aria-label="Back">${ic('back')}</button></div>
+    <div class="sl-main">
+      <section class="sl-hero"><div class="sl-av">${av}</div>
+        <div class="sl-nm"><h1>${esc(name)}</h1><p>${esc(sellerHandle(sid))}</p><span class="sl-lv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>${lvl}</span></div></section>
+      <section class="sl-tr" aria-label="Trust score"><div class="sl-trh"><span>Trust score</span><b>${st.trust}%</b></div><i class="sl-bar big"><u style="width:${st.trust}%"></u></i></section>
+      <section class="sl-g">
+        ${tile('sales',ICO.sales,st.sales===0?'0':num(st.sales),'Sales','Orders sold in total',null)}
+        ${tile('ok',ICO.ok,pct(st.ok),'Successful sales','Delivered and accepted',st.ok,'good')}
+        ${tile('comp',ICO.flag,String(st.comp),st.comp===1?'Complaint':'Complaints','Reported by buyers',null,st.comp?'warn':'')}
+        ${tile('ret',ICO.ret,pct(st.ret),'Return rate','Orders sent back',st.ret,'mid')}
+      </section></div></div>`}
+
+/* clicks (capture, so they never reach the generic follow handler) */
+document.addEventListener('click',e=>{
+  if(e.defaultPrevented)return;
+  const t=e.target.closest&&e.target.closest('[data-seller],[data-slt],[data-nvfm],[data-nfk],[data-nvunf]');if(!t)return;
+  const d=t.dataset;
+  if(d.seller!==undefined){e.stopPropagation();e.preventDefault();push('seller',d.seller);return}
+  if(d.slt!==undefined){e.stopPropagation();const m=t.closest('.sl-main');m.dataset.t=d.slt;t.parentNode.querySelectorAll('[data-slt]').forEach(b=>b.setAttribute('aria-selected',b===t));return}
+  if(d.nvfm!==undefined){e.stopPropagation();e.preventDefault();nvSheet(d.nvfm);return}
+  if(d.nfk!==undefined){e.stopPropagation();const sh=t.closest('.nfs'),id=sh.dataset.nid,f=nfGet(id),k=d.nfk;
+    if(k==='a'){const v=!f.a;f.a=f.p=f.f=v}else{f[k]=!f[k];f.a=f.p&&f.f}
+    NF[id]=f;nfSave();nfSync(sh);return}
+  if(d.nvunf!==undefined){e.stopPropagation();const id=d.nvunf;S.followed.delete(id);delete NF[id];nfSave();saveState();closeSheet();nvRefreshAct(id);toast('Unfollowed');return}
+},true);
+/* following from the niche page: swap the buttons into Following ⌄ + Contact */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.nv-act[data-nid] .nv-fol[data-follow]');if(b){const id=b.dataset.follow;setTimeout(()=>nvRefreshAct(id),0)}});
+
 /* ============ SWIPE NAVIGATION ============
    A) Feed › Following (nobody followed yet): swipe right→left on a niche's glass strip opens the niche (slides in from
       the right); swipe down from the strip opens My purchases (slides in from the right).
@@ -9528,10 +9690,20 @@ setTimeout(()=>renderMarket('All',''),700);
 
   /* ---------- A) niche strip swipes ---------- */
   let T=null;
-  const tDown=(x,y,tg)=>{T=null;if(S.tab!=='feed'||S.fmode!=='fol'||S.stack.length)return;const card=tg.closest&&tg.closest('.fw .niche');if(!card)return;const m=/^niche:(.+)$/.exec(card.dataset.open||'');if(!m)return;T={x,y,t:performance.now(),id:m[1],dx:0,dy:0,cap:!!tg.closest('.cap')}};
-  const tMove=(x,y)=>{if(T){T.dx=x-T.x;T.dy=y-T.y}};
+  /* where a swipe means "open the niche": Following cards (anywhere on the card), and in the video feed everything
+     ABOVE the glass action rail. down:true = a swipe down from here opens My purchases (glass strip / glass rail). */
+  const nicheZone=(tg,y)=>{if(S.tab!=='feed'||S.stack.length||!tg.closest)return null;
+    const card=tg.closest('.fw .niche');
+    if(card){const m=/^niche:(.+)$/.exec(card.dataset.open||'');return m?{id:m[1],horiz:true,down:!!tg.closest('.cap')}:null}
+    const reel=tg.closest('.reel');if(!reel)return null;
+    const a=reel.querySelector('.rv-pa[data-open]'),m=a&&/^niche:(.+)$/.exec(a.dataset.open||'');if(!m)return null;
+    const side=reel.querySelector('.rv-side'),top=side?side.getBoundingClientRect().top:innerHeight*.5;
+    return{id:m[1],horiz:y<top,down:!!tg.closest('.rv-side')}};
+  const tDown=(x,y,tg)=>{T=null;const z=nicheZone(tg,y);if(!z)return;T={x,y,t:performance.now(),id:z.id,dx:0,dy:0,horiz:z.horiz,cap:z.down}};
+  const tMove=(x,y,ev)=>{if(!T)return;T.dx=x-T.x;T.dy=y-T.y;
+    if(ev&&ev.cancelable&&T.horiz&&T.dx<-9&&Math.abs(T.dx)>Math.abs(T.dy)*1.3)ev.preventDefault()};   /* a sideways swipe here is ours, not a video scroll */
   const tUp=()=>{if(!T)return;const t=T;T=null;const dx=t.dx,dy=t.dy,ax=Math.abs(dx),ay=Math.abs(dy),dt=Math.max(1,performance.now()-t.t),far=60,fast=.45;
-    const horiz=ax>ay*1.2&&dx<0&&(ax>=far||(ax>28&&ax/dt>fast));
+    const horiz=t.horiz&&ax>ay*1.2&&dx<0&&(ax>=far||(ax>28&&ax/dt>fast));
     const vert=t.cap&&ay>ax*1.2&&dy>0&&(ay>=far||(ay>28&&ay/dt>fast));
     if(!horiz&&!vert)return;lastSwipe=performance.now();
     if(horiz){push('niche',t.id);slideIn(S.stack[S.stack.length-1],100)}
@@ -9608,7 +9780,7 @@ setTimeout(()=>renderMarket('All',''),700);
   const vel=()=>{if(hist.length<2)return 0;const a=hist[0],b=hist[hist.length-1];return(b[1]-a[1])/Math.max(1,b[0]-a[0])};
   const safe=fn=>(...a)=>{try{return fn(...a)}catch(err){console.error(err);abort()}};
   const gDown=safe((x,y,tg)=>{G=null;if(PG&&!settling&&performance.now()-lastIn>1500)abort();if(settling||PG)return;if(!curKey()||hardBusy())return;if(tg.closest&&tg.closest('#bar'))return;
-    lastIn=performance.now();G={x,y,t:lastIn,tg,lock:0,x0:x,cap:!!(tg.closest&&tg.closest('.fw .niche'))};hist.length=0;rec(x)});
+    lastIn=performance.now();G={x,y,t:lastIn,tg,lock:0,x0:x,cap:!!(nicheZone(tg,y)&&nicheZone(tg,y).horiz)};hist.length=0;rec(x)});
   const gMove=safe((x,y,ev)=>{if(!G)return;const dx=x-G.x,dy=y-G.y;lastIn=performance.now();
     if(!G.lock){
       if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)*.8){G=null;return}
@@ -9627,7 +9799,7 @@ setTimeout(()=>renderMarket('All',''),700);
 
   const D=document;
   D.addEventListener('touchstart',e=>{if(e.touches.length!==1){tUp();T=null;gUp(true);G=null;return}const t=e.touches[0];tDown(t.clientX,t.clientY,e.target);gDown(t.clientX,t.clientY,e.target)},{passive:true,capture:true});
-  D.addEventListener('touchmove',e=>{const t=e.touches[0];if(!t)return;tMove(t.clientX,t.clientY);gMove(t.clientX,t.clientY,e)},{passive:false,capture:true});
+  D.addEventListener('touchmove',e=>{const t=e.touches[0];if(!t)return;tMove(t.clientX,t.clientY,e);gMove(t.clientX,t.clientY,e)},{passive:false,capture:true});
   D.addEventListener('touchend',()=>{tUp();gUp(false)},{passive:true,capture:true});
   D.addEventListener('touchcancel',()=>{T=null;gUp(true)},{passive:true,capture:true});
   /* mouse (desktop browser, phone-frame previews): pointer events, captured while dragging so a release outside never gets lost */
